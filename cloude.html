@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DataTask AI — Earn with AI Training</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#6C3DE8;--primary-dark:#4f2bb3;--primary-light:#8B5FF5;
+  --secondary:#00D4AA;--secondary-dark:#00a882;
+  --accent:#FF6B35;--accent2:#FFB800;
+  --bg:#0A0A1A;--bg2:#111128;--bg3:#1A1A35;--bg4:#222245;
+  --card:#16163A;--card2:#1E1E45;
+  --text:#FFFFFF;--text2:#B8B8D0;--text3:#7070A0;
+  --border:rgba(108,61,232,0.25);--border2:rgba(255,255,255,0.08);
+  --success:#00D4AA;--danger:#FF4444;--warning:#FFB800;
+  --grad1:linear-gradient(135deg,#6C3DE8,#00D4AA);
+  --grad2:linear-gradient(135deg,#4f2bb3,#8B5FF5);
+  --grad3:linear-gradient(135deg,#FF6B35,#FFB800);
+  --shadow:0 20px 60px rgba(108,61,232,0.3);
+  --radius:16px;--radius-sm:10px;--radius-xs:8px;
+}
+html,body{min-height:100vh;font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+h1,h2,h3,h4,h5{font-family:'Syne',sans-serif}
+.page{display:none;min-height:100vh;animation:fadeIn 0.4s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(108,61,232,0.4)}50%{box-shadow:0 0 40px rgba(108,61,232,0.8)}}
+@keyframes countUp{from{opacity:0}to{opacity:1}}
+@keyframes spinIn{from{transform:rotate(-90deg) scale(0);opacity:0}to{transform:rotate(0) scale(1);opacity:1}}
+
+/* ===== BUTTONS ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 32px;border-radius:50px;border:none;cursor:pointer;font-family:'Syne',sans-serif;font-weight:700;font-size:15px;transition:all 0.3s;letter-spacing:0.5px;text-decoration:none}
+.btn-primary{background:var(--grad1);color:#fff;box-shadow:0 8px 30px rgba(108,61,232,0.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(108,61,232,0.6)}
+.btn-secondary{background:transparent;border:2px solid var(--primary);color:var(--primary)}
+.btn-secondary:hover{background:var(--primary);color:#fff}
+.btn-accent{background:var(--grad3);color:#fff;box-shadow:0 8px 30px rgba(255,107,53,0.4)}
+.btn-accent:hover{transform:translateY(-2px)}
+.btn-white{background:#fff;color:var(--primary);font-weight:700}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(255,255,255,0.2)}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-success{background:var(--success);color:#000;font-weight:700}
+.btn-lg{padding:18px 48px;font-size:18px}
+.btn-sm{padding:10px 20px;font-size:13px}
+.btn-full{width:100%}
+.btn:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+
+/* ===== INPUTS ===== */
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-size:13px;font-weight:500;color:var(--text2);margin-bottom:8px;letter-spacing:0.5px;text-transform:uppercase}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:14px 18px;background:var(--bg3);border:1.5px solid var(--border2);border-radius:var(--radius-sm);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;transition:all 0.3s;outline:none}
+.form-group input:focus,.form-group select:focus{border-color:var(--primary);background:var(--card);box-shadow:0 0 0 4px rgba(108,61,232,0.15)}
+.form-group select option{background:var(--bg3);color:var(--text)}
+.form-group .pwd-wrap{position:relative}
+.form-group .pwd-wrap input{padding-right:50px}
+.form-group .eye-btn{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text3);cursor:pointer;font-size:18px}
+
+/* ===== CARDS ===== */
+.card{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius);padding:24px;transition:all 0.3s}
+.card:hover{border-color:var(--border);transform:translateY(-2px)}
+.card-glow{box-shadow:var(--shadow)}
+
+/* ===== NAVBAR ===== */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,10,26,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border2);padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer}
+.nav-links{display:flex;gap:8px;align-items:center}
+
+/* ===== MISC ===== */
+.container{max-width:480px;margin:0 auto;padding:0 20px}
+.container-wide{max-width:960px;margin:0 auto;padding:0 24px}
+.text-center{text-align:center}
+.text-muted{color:var(--text2)}
+.text-sm{font-size:14px}
+.mt-1{margin-top:8px}.mt-2{margin-top:16px}.mt-3{margin-top:24px}.mt-4{margin-top:32px}.mt-5{margin-top:48px}
+.mb-1{margin-bottom:8px}.mb-2{margin-bottom:16px}.mb-3{margin-bottom:24px}
+.flex{display:flex}.flex-center{align-items:center;justify-content:center}.gap-2{gap:16px}.gap-1{gap:8px}
+.badge{display:inline-flex;align-items:center;padding:4px 12px;border-radius:50px;font-size:12px;font-weight:600;letter-spacing:0.5px}
+.badge-primary{background:rgba(108,61,232,0.2);color:var(--primary-light);border:1px solid rgba(108,61,232,0.3)}
+.badge-success{background:rgba(0,212,170,0.15);color:var(--secondary);border:1px solid rgba(0,212,170,0.3)}
+.badge-warning{background:rgba(255,184,0,0.15);color:var(--warning);border:1px solid rgba(255,184,0,0.3)}
+.badge-accent{background:rgba(255,107,53,0.15);color:var(--accent);border:1px solid rgba(255,107,53,0.3)}
+.divider{height:1px;background:var(--border2);margin:24px 0}
+.gradient-text{background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.dot-live{width:8px;height:8px;background:var(--success);border-radius:50%;animation:pulse 1.5s infinite;display:inline-block}
+
+/* ===== HERO BG ===== */
+.hero-bg{position:relative;overflow:hidden}
+.hero-bg::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(108,61,232,0.15) 0%,transparent 70%);top:-200px;right:-100px;pointer-events:none}
+.hero-bg::after{content:'';position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,170,0.1) 0%,transparent 70%);bottom:-100px;left:-100px;pointer-events:none}
+
+/* ===== PROGRESS BAR ===== */
+.progress-bar{height:6px;background:var(--bg3);border-radius:50px;overflow:hidden}
+.progress-fill{height:100%;background:var(--grad1);border-radius:50px;transition:width 0.5s ease}
+
+/* ===== TICKER ===== */
+.ticker-wrap{background:rgba(0,212,170,0.08);border-top:1px solid rgba(0,212,170,0.2);border-bottom:1px solid rgba(0,212,170,0.2);padding:10px 0;overflow:hidden;white-space:nowrap}
+.ticker-track{display:inline-flex;animation:ticker 20s linear infinite}
+.ticker-item{margin:0 40px;font-size:13px;color:var(--secondary);font-weight:500}
+
+/* ===== STATS GRID ===== */
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat-card{background:var(--card2);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:20px;text-align:center}
+.stat-number{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-label{font-size:12px;color:var(--text3);margin-top:4px;letter-spacing:0.5px;text-transform:uppercase}
+
+/* ===== PLAN CARDS ===== */
+.plan-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.plan-card{background:var(--card);border:1.5px solid var(--border2);border-radius:var(--radius);padding:24px;cursor:pointer;transition:all 0.3s;position:relative}
+.plan-card:hover{border-color:var(--primary);transform:translateY(-4px);box-shadow:0 20px 50px rgba(108,61,232,0.25)}
+.plan-card.popular{border-color:var(--secondary);background:linear-gradient(135deg,rgba(0,212,170,0.05),rgba(108,61,232,0.05))}
+.plan-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--secondary);color:#000;font-size:11px;font-weight:700;padding:4px 14px;border-radius:50px;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+.plan-name{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:6px}
+.plan-price{font-size:32px;font-weight:800;font-family:'Syne',sans-serif;margin:12px 0 4px}
+.plan-price span{font-size:14px;font-weight:400;color:var(--text2)}
+.plan-task{font-size:13px;color:var(--text2);margin-bottom:4px}
+
+/* ===== TASK CARDS ===== */
+.task-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius);padding:20px;transition:all 0.3s;position:relative;overflow:hidden}
+.task-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--grad1)}
+.task-card:hover{border-color:var(--border);transform:translateX(4px)}
+.task-amount{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--secondary)}
+.task-title{font-size:15px;font-weight:500;margin:8px 0 4px}
+.task-desc{font-size:13px;color:var(--text3)}
+.task-actions{display:flex;gap:8px;margin-top:16px;align-items:center}
+
+/* ===== WITHDRAW LIVE ===== */
+.live-feed{max-height:160px;overflow:hidden;position:relative}
+.live-feed::after{content:'';position:absolute;bottom:0;left:0;right:0;height:40px;background:linear-gradient(transparent,var(--bg2));pointer-events:none}
+.live-item{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--bg3);border-radius:var(--radius-xs);margin-bottom:8px;animation:slideUp 0.5s ease}
+.live-avatar{width:32px;height:32px;border-radius:50%;background:var(--grad1);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+
+/* ===== CHECK ITEMS ===== */
+.check-list{list-style:none}
+.check-list li{display:flex;align-items:flex-start;gap:10px;padding:8px 0;font-size:15px}
+.check-list li::before{content:'✓';background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:800;font-size:16px;flex-shrink:0;margin-top:1px}
+
+/* ===== CONGRATS ===== */
+.confetti-emoji{font-size:60px;animation:spinIn 0.8s ease}
+
+/* ===== ASSESSMENT ===== */
+.quiz-option{background:var(--bg3);border:1.5px solid var(--border2);border-radius:var(--radius-sm);padding:14px 18px;margin-bottom:12px;cursor:pointer;transition:all 0.3s;font-size:15px;display:flex;align-items:center;gap:12px}
+.quiz-option:hover{border-color:var(--primary);background:rgba(108,61,232,0.08)}
+.quiz-option.selected{border-color:var(--secondary);background:rgba(0,212,170,0.08);color:var(--secondary)}
+.quiz-option.correct{border-color:var(--success);background:rgba(0,212,170,0.12)}
+.quiz-option.wrong{border-color:var(--danger);background:rgba(255,68,68,0.1)}
+.option-letter{width:28px;height:28px;border-radius:50%;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+
+/* ===== TERMS ===== */
+.terms-box{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:16px;max-height:140px;overflow-y:auto;font-size:13px;color:var(--text2);line-height:1.7}
+.terms-box::-webkit-scrollbar{width:4px}
+.terms-box::-webkit-scrollbar-track{background:var(--bg4)}
+.terms-box::-webkit-scrollbar-thumb{background:var(--primary)}
+.checkbox-row{display:flex;align-items:center;gap:12px;cursor:pointer}
+.checkbox-row input[type=checkbox]{width:18px;height:18px;accent-color:var(--primary);cursor:pointer}
+
+/* ===== DASHBOARD ===== */
+.balance-card{background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:var(--radius);padding:28px;position:relative;overflow:hidden}
+.balance-card::before{content:'';position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.05);top:-60px;right:-40px}
+.balance-amount{font-family:'Syne',sans-serif;font-size:42px;font-weight:800;color:#fff}
+.balance-label{font-size:13px;color:rgba(255,255,255,0.7);margin-bottom:8px;letter-spacing:1px;text-transform:uppercase}
+
+/* ===== PAGE HEADERS ===== */
+.page-header{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);padding:100px 0 40px;position:relative}
+.page-header h1{font-size:clamp(28px,5vw,48px);font-weight:800;line-height:1.2}
+
+/* === SCROLLBAR === */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--primary);border-radius:3px}
+
+/* === PAYPAL MODAL === */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-box{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius);padding:40px;max-width:420px;width:100%;text-align:center;animation:slideUp 0.3s ease}
+
+/* === STEP INDICATOR === */
+.step-dots{display:flex;gap:8px;justify-content:center;margin-bottom:32px}
+.step-dot{width:10px;height:10px;border-radius:50%;background:var(--bg3);transition:all 0.3s}
+.step-dot.active{background:var(--primary);width:24px;border-radius:5px}
+.step-dot.done{background:var(--secondary)}
+
+@media(max-width:600px){
+  .plan-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     PAGE 1: HOME / INTRO
+============================================================ -->
+<div id="page-home" class="page active">
+  <div class="hero-bg" style="min-height:100vh;display:flex;flex-direction:column">
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="nav-logo" onclick="showPage('page-home')">DataTask AI</div>
+      <div class="nav-links">
+        <button class="btn btn-secondary btn-sm" onclick="showPage('page-login')">Log In</button>
+        <button class="btn btn-primary btn-sm" onclick="showPage('page-register')">Sign Up</button>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <div style="flex:1;display:flex;align-items:center;padding:120px 24px 60px">
+      <div class="container-wide" style="text-align:center">
+        <div class="badge badge-primary mb-3" style="display:inline-flex">🤖 Earn by Training AI Systems</div>
+        <h1 style="font-size:clamp(36px,6vw,64px);font-weight:800;line-height:1.15;margin-bottom:24px">
+          Turn Your Skills Into<br><span class="gradient-text">Real Income</span>
+        </h1>
+        <p style="font-size:18px;color:var(--text2);max-width:560px;margin:0 auto 40px;line-height:1.7">
+          Join 2,800+ contributors worldwide earning money by completing AI training tasks. No experience required — just your time and attention.
+        </p>
+
+        <!-- Services -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;max-width:700px;margin:0 auto 48px">
+          <div class="card" style="text-align:center;padding:20px 16px">
+            <div style="font-size:28px;margin-bottom:8px">🏷️</div>
+            <div style="font-size:14px;font-weight:600">Text Annotation<br>& Labeling</div>
+          </div>
+          <div class="card" style="text-align:center;padding:20px 16px">
+            <div style="font-size:28px;margin-bottom:8px">📝</div>
+            <div style="font-size:14px;font-weight:600">Sentence<br>Arrangement</div>
+          </div>
+          <div class="card" style="text-align:center;padding:20px 16px">
+            <div style="font-size:28px;margin-bottom:8px">📂</div>
+            <div style="font-size:14px;font-weight:600">Content<br>Classification</div>
+          </div>
+          <div class="card" style="text-align:center;padding:20px 16px">
+            <div style="font-size:28px;margin-bottom:8px">🗂️</div>
+            <div style="font-size:14px;font-weight:600">Data<br>Categorization</div>
+          </div>
+          <div class="card" style="text-align:center;padding:20px 16px">
+            <div style="font-size:28px;margin-bottom:8px">🔍</div>
+            <div style="font-size:14px;font-weight:600">Pattern<br>Recognition</div>
+          </div>
+        </div>
+
+        <!-- Terms -->
+        <div style="max-width:480px;margin:0 auto 32px">
+          <div class="terms-box mb-2">
+            <strong>Terms & Conditions</strong><br><br>
+            By creating an account, you agree to DataTask AI's Terms of Service. You must be 18+ years old. Earnings are based on task completion quality and volume. Payments are processed within 3–5 business days. DataTask AI reserves the right to terminate accounts for fraudulent activity. Tasks are assigned based on your account tier. All submitted work becomes property of DataTask AI for AI training purposes. We collect and process data per our Privacy Policy. Minimum withdrawal amount is $5.00. DataTask AI is not responsible for tax obligations in your jurisdiction.
+          </div>
+          <label class="checkbox-row" style="justify-content:center">
+            <input type="checkbox" id="terms-agree">
+            <span style="font-size:14px;color:var(--text2)">I agree to the <span style="color:var(--primary-light)">Terms & Conditions</span></span>
+          </label>
+        </div>
+
+        <button class="btn btn-primary btn-lg" onclick="handleCreateAccount()">
+          🚀 Create Account
+        </button>
+        <p style="margin-top:16px;font-size:14px;color:var(--text3)">
+          Already have an account? <a href="#" onclick="showPage('page-login');return false" style="color:var(--primary-light)">Log in here</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Live ticker -->
+    <div class="ticker-wrap">
+      <div class="ticker-track" id="home-ticker">
+        <span class="ticker-item"><span class="dot-live"></span> Maria K. withdrew $45.00</span>
+        <span class="ticker-item"><span class="dot-live"></span> John M. completed 9 tasks</span>
+        <span class="ticker-item"><span class="dot-live"></span> Amara B. withdrew $120.00</span>
+        <span class="ticker-item"><span class="dot-live"></span> Liu W. earned $8.50 on a task</span>
+        <span class="ticker-item"><span class="dot-live"></span> Kenji T. withdrew $67.00</span>
+        <span class="ticker-item"><span class="dot-live"></span> Sara O. completed assessment</span>
+        <span class="ticker-item"><span class="dot-live"></span> Mike D. earned $15.00 today</span>
+        <span class="ticker-item"><span class="dot-live"></span> Priya S. withdrew $200.00</span>
+        <span class="ticker-item"><span class="dot-live"></span> Maria K. withdrew $45.00</span>
+        <span class="ticker-item"><span class="dot-live"></span> John M. completed 9 tasks</span>
+        <span class="ticker-item"><span class="dot-live"></span> Amara B. withdrew $120.00</span>
+        <span class="ticker-item"><span class="dot-live"></span> Liu W. earned $8.50 on a task</span>
+      </div>
+    </div>
+
+    <footer style="text-align:center;padding:20px;color:var(--text3);font-size:13px;border-top:1px solid var(--border2)">
+      © 2026 DataTask AI Technology. All rights reserved.
+    </footer>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE 2: REGISTER
+============================================================ -->
+<div id="page-register" class="page">
+  <nav class="navbar">
+    <div class="nav-logo" onclick="showPage('page-home')">DataTask AI</div>
+    <div class="nav-links">
+      <button class="btn btn-secondary btn-sm" onclick="showPage('page-login')">Log In</button>
+    </div>
+  </nav>
+  <div style="min-height:100vh;display:flex;align-items:center;padding:100px 20px 40px">
+    <div class="container" style="max-width:520px">
+      <div style="text-align:center;margin-bottom:40px">
+        <h1 style="font-size:32px;font-weight:800;margin-bottom:8px">Create Account</h1>
+        <p style="color:var(--text2)">Join thousands earning with AI training tasks</p>
+      </div>
+      <div class="card card-glow">
+        <div class="form-group">
+          <label>Full Names</label>
+          <input type="text" id="reg-name" placeholder="Enter your full name">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="reg-phone" placeholder="+1 234 567 8900">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="reg-email" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label>Country</label>
+          <select id="reg-country">
+            <option value="">— Select your country —</option>
+            <option>Afghanistan</option><option>Albania</option><option>Algeria</option><option>Angola</option><option>Argentina</option><option>Australia</option><option>Austria</option><option>Bangladesh</option><option>Belgium</option><option>Bolivia</option><option>Brazil</option><option>Cambodia</option><option>Cameroon</option><option>Canada</option><option>Chile</option><option>China</option><option>Colombia</option><option>Congo (DRC)</option><option>Costa Rica</option><option>Côte d'Ivoire</option><option>Croatia</option><option>Cuba</option><option>Czech Republic</option><option>Denmark</option><option>Dominican Republic</option><option>Ecuador</option><option>Egypt</option><option>El Salvador</option><option>Ethiopia</option><option>Finland</option><option>France</option><option>Germany</option><option>Ghana</option><option>Greece</option><option>Guatemala</option><option>Guinea</option><option>Haiti</option><option>Honduras</option><option>Hungary</option><option>India</option><option>Indonesia</option><option>Iran</option><option>Iraq</option><option>Ireland</option><option>Israel</option><option>Italy</option><option>Jamaica</option><option>Japan</option><option>Jordan</option><option>Kazakhstan</option><option>Kenya</option><option>Laos</option><option>Lebanon</option><option>Libya</option><option>Malaysia</option><option>Mali</option><option>Mexico</option><option>Morocco</option><option>Mozambique</option><option>Myanmar</option><option>Nepal</option><option>Netherlands</option><option>New Zealand</option><option>Nicaragua</option><option>Niger</option><option>Nigeria</option><option>North Korea</option><option>Norway</option><option>Oman</option><option>Pakistan</option><option>Panama</option><option>Paraguay</option><option>Peru</option><option>Philippines</option><option>Poland</option><option>Portugal</option><option>Puerto Rico</option><option>Romania</option><option>Russia</option><option>Rwanda</option><option>Saudi Arabia</option><option>Senegal</option><option>Sierra Leone</option><option>Singapore</option><option>Somalia</option><option>South Africa</option><option>South Korea</option><option>South Sudan</option><option>Spain</option><option>Sri Lanka</option><option>Sudan</option><option>Sweden</option><option>Switzerland</option><option>Syria</option><option>Taiwan</option><option>Tanzania</option><option>Thailand</option><option>Tunisia</option><option>Turkey</option><option>Uganda</option><option>Ukraine</option><option>United Arab Emirates</option><option>United Kingdom</option><option>United States</option><option>Uruguay</option><option>Uzbekistan</option><option>Venezuela</option><option>Vietnam</option><option>Yemen</option><option>Zambia</option><option>Zimbabwe</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="pwd-wrap">
+            <input type="password" id="reg-password" placeholder="Min. 8 characters">
+            <button class="eye-btn" onclick="togglePwd('reg-password',this)">👁</button>
+          </div>
+          <div style="margin-top:6px" id="pwd-strength-bar">
+            <div class="progress-bar"><div class="progress-fill" id="pwd-fill" style="width:0%"></div></div>
+            <span style="font-size:11px;color:var(--text3)" id="pwd-strength-text">Enter a password</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <div class="pwd-wrap">
+            <input type="password" id="reg-confirm" placeholder="Re-enter password">
+            <button class="eye-btn" onclick="togglePwd('reg-confirm',this)">👁</button>
+          </div>
+        </div>
+        <div id="reg-error" style="color:var(--danger);font-size:13px;margin-bottom:12px;display:none"></div>
+        <button class="btn btn-primary btn-full" onclick="registerUser()">Create Account 🚀</button>
+        <p style="text-align:center;margin-top:16px;font-size:14px;color:var(--text3)">
+          Already have an account? <a href="#" onclick="showPage('page-login');return false" style="color:var(--primary-light)">Log in</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE 3: LOGIN
+============================================================ -->
+<div id="page-login" class="page">
+  <nav class="navbar">
+    <div class="nav-logo" onclick="showPage('page-home')">DataTask AI</div>
+    <div class="nav-links">
+      <button class="btn btn-primary btn-sm" onclick="showPage('page-register')">Sign Up</button>
+    </div>
+  </nav>
+  <div style="min-height:100vh;display:flex;align-items:center;padding:100px 20px 40px">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:40px">
+        <h1 style="font-size:32px;font-weight:800;margin-bottom:8px">Welcome Back</h1>
+        <p style="color:var(--text2)">Sign in to your DataTask AI account</p>
+      </div>
+      <div class="card card-glow">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="login-email" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="pwd-wrap">
+            <input type="password" id="login-password" placeholder="Your password">
+            <button class="eye-btn" onclick="togglePwd('login-password',this)">👁</button>
+          </div>
+        </div>
+        <div id="login-error" style="color:var(--danger);font-size:13px;margin-bottom:12px;display:none"></div>
+        <button class="btn btn-primary btn-full" onclick="loginUser()">Log In</button>
+        <p style="text-align:center;margin-top:16px;font-size:14px;color:var(--text3)">
+          Don't have an account? <a href="#" onclick="showPage('page-register');return false" style="color:var(--primary-light)">Sign up free</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE 4: ASSESSMENT INTRO
+============================================================ -->
+<div id="page-assessment-intro" class="page">
+  <nav class="navbar">
+    <div class="nav-logo" onclick="showPage('page-home')">DataTask AI</div>
+  </nav>
+  <div style="min-height:100vh;display:flex;align-items:center;padding:100px 20px 40px">
+    <div class="container" style="max-width:600px;text-align:center">
+      <div style="font-size:56px;margin-bottom:24px">🎯</div>
+      <h1 style="font-size:36px;font-weight:800;margin-bottom:16px">Skill Assessment</h1>
+      <p style="color:var(--text2);font-size:17px;line-height:1.7;margin-bottom:32px">
+        Complete this quick assessment to verify your skills in:
+      </p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;margin-bottom:40px">
+        <div class="card" style="padding:16px;display:flex;align-items:center;gap:12px">
+          <span style="font-size:24px">🏷️</span>
+          <span style="font-size:14px;font-weight:600">Text Annotation & Labeling</span>
+        </div>
+        <div class="card" style="padding:16px;display:flex;align-items:center;gap:12px">
+          <span style="font-size:24px">📝</span>
+          <span style="font-size:14px;font-weight:600">Sentence Arrangement</span>
+        </div>
+        <div class="card" style="padding:16px;display:flex;align-items:center;gap:12px">
+          <span style="font-size:24px">📂</span>
+          <span style="font-size:14px;font-weight:600">Content Classification</span>
+        </div>
+        <div class="card" style="padding:16px;display:flex;align-items:center;gap:12px">
+          <span style="font-size:24px">🗂️</span>
+          <span style="font-size:14px;font-weight:600">Data Categorization</span>
+        </div>
+        <div class="card" style="padding:16px;display:flex;align-items:center;gap:12px;grid-column:span 2">
+          <span style="font-size:24px">🔍</span>
+          <span style="font-size:14px;font-weight:600">Pattern Recognition</span>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-lg" onclick="startAssessment()">Start Assessment →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE 5: QUIZ
+============================================================ -->
+<div id="page-quiz" class="page">
+  <nav class="navbar">
+    <div class="nav-logo" onclick="showPage('page-home')">DataTask AI</div>
+    <div style="font-size:14px;color:var(--text2)" id="quiz-nav-label">Question 1 of 5</div>
+  </nav>
+  <div style="min-height:100vh;padding:100px 20px 40px">
+    <div class="container" style="max-width:640px">
+      <!-- Progress -->
+      <div style="margin-bottom:32px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+          <span style="font-size:13px;color:var(--text3)">Progress</span>
+          <span style="font-size:13px;color:var(--text2)" id="quiz-progress-text">0%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="quiz-progress-fill" style="width:0%"></div></div>
+      </div>
+      <div id="quiz-content"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE 6: CONGRATULATIONS
+============================================================ -->
+<div id="page-congrats" class="page">
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 20px">
+    <div class="container" style="text-align:center">
+      <div class="confetti-emoji">🎉</div>
+      <div style="margin-top:24px">
+        <div class="badge badge-success" style="display:inline-flex;font-size:14px;padding:8px 20px;margin-bottom:20px">
+          ✅ Screening Passed
+        </div>
+        <h1 style="font-size:40px;font-weight:800;margin-bottom:12px">Congratulations!</h1>
+        <p style="font-size:20px;color:var(--secondary);font-weight:600;margin-bottom:8px">🏆 Qualified for AI Training</p>
+        <p style="color:var(--text2);font-size:16px;margin-bottom:40px;line-height:1.7">
+          You've successfully completed the assessment.<br>You're now verified to start earning with DataTask AI.
+        </p>
+        <div class="card" style="max-width:400px;margin:0 auto 32px;text-align:left">
+          <ul class="check-list">
+            <li>Assessment score: Excellent</li>
+            <li>Account verified & activated</li>
+            <li>Welcome bonus credited</li>
+            <li>Ready to start earning</li>
+          </ul>
+        </div>
+        <button class="btn btn-primary btn-lg" onclick="showPage('page-bonus')">Continue 🚀</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE 7: BONUS
+============================================================ -->
+<div id="page-bonus" class="page">
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 20px">
+    <div class="container" style="text-align:center">
+      <div style="font-size:72px;margin-bottom:16px">💰</div>
+      <h1 style="font-size:36px;font-weight:800;margin-bottom:8px">Welcome Bonus!</h1>
+      <p style="color:var(--text2);margin-bottom:32px">You've been rewarded for joining DataTask AI</p>
+
+      <div class="balance-card" style="max-width:360px;margin:0 auto 32px;text-align:center">
+        <div class="balance-label">Bonus Credited to Your Account</div>
+        <div class="balance-amount">$10.00</div>
+        <p style="color:rgba(255,255,255,0.7);font-size:14px;margin-top:8px">Available Balance</p>
+      </div>
+
+      <div class="card" style="max-width:380px;margin:0 auto 32px;text-align:left">
+        <ul class="check-list">
+          <li>$10.00 welcome credit added</li>
+          <li>Starts building your balance</li>
+          <li>Earn more by completing tasks</li>
+          <li>Withdraw anytime after $5 minimum</li>
+        </ul>
+      </div>
+
+      <button class="btn btn-success btn-lg" onclick="claimBonus()">Claim & Continue →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE 8: DASHBOARD
+============================================================ -->
+<div id="page-dashboard" class="page">
+  <!-- Dash Navbar -->
+  <nav class="navbar">
+    <div class="nav-logo">DataTask AI</div>
+    <div class="nav-links">
+      <button class="btn btn-secondary btn-sm" onclick="showPage('page-tasks')">Tasks</button>
+      <button class="btn btn-primary btn-sm" onclick="showPage('page-upgrade')">⚡ Upgrade</button>
+      <button class="btn btn-sm" style="background:var(--bg3);color:var(--text2);border:1px solid var(--border2)" onclick="logoutUser()">Logout</button>
+    </div>
+  </nav>
+
+  <div style="padding:100px 20px 40px">
+    <div class="container-wide">
+      <!-- Welcome -->
+      <div style="margin-bottom:32px">
+        <p style="color:var(--text3);font-size:14px;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Welcome back 👋</p>
+        <h1 style="font-size:32px;font-weight:800" id="dash-username">Loading...</h1>
+      </div>
+
+      <!-- Balance Card -->
+      <div class="balance-card mb-3" style="position:relative">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px">
+          <div>
+            <div class="balance-label">Available Balance</div>
+            <div class="balance-amount" id="dash-balance">$10.00</div>
+            <p style="color:rgba(255,255,255,0.6);font-size:13px;margin-top:4px">Updated just now</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <button class="btn btn-white btn-sm" onclick="showPage('page-withdraw')">💸 Withdraw</button>
+            <button class="btn btn-sm" style="background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.3)" onclick="showPage('page-tasks')">📋 Start Tasks</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid mb-3">
+        <div class="stat-card">
+          <div class="stat-number">400+</div>
+          <div class="stat-label">Total Tasks</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">24 hrs</div>
+          <div class="stat-label">Task Availability</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">2,830</div>
+          <div class="stat-label">Active Users</div>
+        </div>
+      </div>
+
+      <!-- Account Type + Live Withdrawals Row -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px" id="dash-grid">
+        <!-- Account type -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <span style="font-size:13px;color:var(--text3);letter-spacing:0.5px;text-transform:uppercase">Account Type</span>
+            <button class="btn btn-primary btn-sm" onclick="showPage('page-upgrade')">⚡ Upgrade</button>
+          </div>
+          <div style="font-size:22px;font-weight:700" id="dash-account-type">Free Account</div>
+          <p style="font-size:13px;color:var(--text3);margin-top:4px" id="dash-tasks-per-day">2 tasks/day • $1–2/task</p>
+          <div class="mt-2">
+            <div class="progress-bar">
+              <div class="progress-fill" id="dash-tier-progress" style="width:10%"></div>
+            </div>
+            <p style="font-size:11px;color:var(--text3);margin-top:4px">Upgrade to unlock more earning potential</p>
+          </div>
+        </div>
+
+        <!-- Live withdrawals -->
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+            <span class="dot-live"></span>
+            <span style="font-size:13px;color:var(--text3);letter-spacing:0.5px;text-transform:uppercase">Live Withdrawals</span>
+          </div>
+          <div class="live-feed" id="live-feed-dash"></div>
+        </div>
+      </div>
+
+      <!-- Quick actions -->
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="showPage('page-tasks')">📋 Browse Tasks</button>
+        <button class="btn btn-secondary" onclick="showPage('page-upgrade')">⚡ Upgrade Account</button>
+        <button class="btn" style="background:var(--bg3);color:var(--text2);border:1px solid var(--border2)" onclick="showPage('page-withdraw')">💸 Withdraw Funds</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE 9: UPGRADE
+============================================================ -->
+<div id="page-upgrade" class="page">
+  <nav class="navbar">
+    <div class="nav-logo" onclick="showPage('page-dashboard')">DataTask AI</div>
+    <div class="nav-links">
+      <button class="btn btn-secondary btn-sm" onclick="showPage('page-dashboard')">← Dashboard</button>
+    </div>
+  </nav>
+  <div style="padding:100px 20px 60px">
+    <div class="container-wide">
+      <div style="text-align:center;margin-bottom:48px">
+        <div class="badge badge-warning" style="display:inline-flex;margin-bottom:16px">⚡ Account Upgrade Required</div>
+        <h1 style="font-size:40px;font-weight:800;margin-bottom:12px">Choose Your Plan</h1>
+        <p style="color:var(--text2);font-size:17px">Unlock more tasks and higher earnings</p>
+      </div>
+
+      <div class="plan-grid" style="max-width:800px;margin:0 auto">
+        <!-- Beginner -->
+        <div class="plan-card" onclick="selectPlan('Beginner','$5/month')">
+          <div class="plan-name">🌱 Beginner</div>
+          <div class="plan-price">$5<span>/month</span></div>
+          <div class="plan-task">5 Tasks/day</div>
+          <div class="plan-task" style="color:var(--secondary)">$1.50 – $3.00 per task</div>
+          <div class="divider" style="margin:16px 0"></div>
+          <ul class="check-list" style="font-size:13px">
+            <li>5 tasks daily</li>
+            <li>Basic task types</li>
+            <li>Email support</li>
+          </ul>
+          <button class="btn btn-secondary btn-full mt-3">Get Started →</button>
+        </div>
+
+        <!-- Average (popular) -->
+        <div class="plan-card popular" onclick="selectPlan('Average Skilled','$10/month')">
+          <div class="plan-badge">⭐ Most Popular</div>
+          <div class="plan-name">📈 Average Skilled</div>
+          <div class="plan-price">$10<span>/month</span></div>
+          <div class="plan-task">9 Tasks/day</div>
+          <div class="plan-task" style="color:var(--secondary)">$2.80 – $5.00 per task</div>
+          <div class="divider" style="margin:16px 0"></div>
+          <ul class="check-list" style="font-size:13px">
+            <li>9 tasks daily</li>
+            <li>All task categories</li>
+            <li>Priority support</li>
+            <li>Weekly bonuses</li>
+          </ul>
+          <button class="btn btn-primary btn-full mt-3">Get Started →</button>
+        </div>
+
+        <!-- Advanced -->
+        <div class="plan-card" onclick="selectPlan('Advanced','$13/month')">
+          <div class="plan-name">🚀 Advanced</div>
+          <div class="plan-price">$13<span>/month</span></div>
+          <div class="plan-task">13 Tasks/day</div>
+          <div class="plan-task" style="color:var(--secondary)">$3.50 – $8.00 per task</div>
+          <div class="divider" style="margin:16px 0"></div>
+          <ul class="check-list" style="font-size:13px">
+            <li>13 tasks daily</li>
+            <li>Premium tasks</li>
+            <li>24/7 support</li>
+            <li>Referral bonuses</li>
+          </ul>
+          <button class="btn btn-secondary btn-full mt-3">Get Started →</button>
+        </div>
+
+        <!-- Expert -->
+        <div class="plan-card" onclick="selectPlan('Expert','$15/month')">
+          <div class="plan-name">👑 Expert</div>
+          <div class="plan-price">$15<span>/month</span></div>
+          <div class="plan-task">15 Tasks/day</div>
+          <div class="plan-task" style="color:var(--secondary)">$3.50 – $9.00 per task</div>
+          <div class="divider" style="margin:16px 0"></div>
+          <ul class="check-list" style="font-size:13px">
+            <li>15 tasks daily</li>
+            <li>Exclusive tasks</li>
+            <li>Dedicated manager</li>
+            <li>Highest earning rate</li>
+          </ul>
+          <button class="btn btn-accent btn-full mt-3">Get Started →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE 10: TASKS
+============================================================ -->
+<div id="page-tasks" class="page">
+  <nav class="navbar">
+    <div class="nav-logo" onclick="showPage('page-dashboard')">DataTask AI</div>
+    <div class="nav-links">
+      <button class="btn btn-secondary btn-sm" onclick="showPage('page-dashboard')">← Dashboard</button>
+      <button class="btn btn-primary btn-sm" onclick="showPage('page-upgrade')">⚡ Upgrade</button>
+    </div>
+  </nav>
+  <div style="padding:100px 20px 60px">
+    <div class="container-wide">
+      <div style="margin-bottom:32px">
+        <h1 style="font-size:32px;font-weight:800;margin-bottom:8px">Available Tasks</h1>
+        <p style="color:var(--text2)">Complete tasks to earn money. Upgrade for access to more tasks.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px" id="tasks-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE 11: WITHDRAW
+============================================================ -->
+<div id="page-withdraw" class="page">
+  <nav class="navbar">
+    <div class="nav-logo" onclick="showPage('page-dashboard')">DataTask AI</div>
+    <div class="nav-links">
+      <button class="btn btn-secondary btn-sm" onclick="showPage('page-dashboard')">← Dashboard</button>
+    </div>
+  </nav>
+  <div style="min-height:100vh;padding:100px 20px 60px">
+    <div class="container">
+      <h1 style="font-size:32px;font-weight:800;margin-bottom:8px">Withdraw Funds</h1>
+      <p style="color:var(--text2);margin-bottom:32px">Transfer your earnings to your account</p>
+
+      <!-- Balance display -->
+      <div class="balance-card mb-3">
+        <div class="balance-label">Available to Withdraw</div>
+        <div class="balance-amount" id="withdraw-balance">$10.00</div>
+        <p style="color:rgba(255,255,255,0.6);font-size:13px;margin-top:4px">Minimum withdrawal: $5.00</p>
+      </div>
+
+      <div class="card card-glow">
+        <h3 style="font-weight:700;margin-bottom:20px">Withdrawal Details</h3>
+        <div class="form-group">
+          <label>Withdraw Amount ($)</label>
+          <input type="number" id="w-amount" placeholder="e.g. 10.00" min="5" step="0.01">
+        </div>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="w-name" placeholder="Your full name">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="w-phone" placeholder="e.g. +254 700 123456">
+        </div>
+        <div id="w-error" style="color:var(--danger);font-size:13px;margin-bottom:12px;display:none"></div>
+        <button class="btn btn-primary btn-full" onclick="submitWithdraw()">Submit Withdrawal Request 💸</button>
+      </div>
+
+      <!-- Recent live withdrawals -->
+      <div class="card mt-3">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
+          <span class="dot-live"></span>
+          <h3 style="font-weight:700">Live Withdrawals</h3>
+        </div>
+        <div id="live-feed-withdraw"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAYPAL MODAL
+============================================================ -->
+<div id="paypal-modal" style="display:none" class="modal-overlay">
+  <div class="modal-box">
+    <div style="font-size:48px;margin-bottom:16px">🔵</div>
+    <h2 style="font-size:26px;font-weight:800;margin-bottom:8px">Pay with PayPal</h2>
+    <p style="color:var(--text2);margin-bottom:8px" id="paypal-plan-label">Beginner Plan — $5/month</p>
+    <p style="color:var(--text3);font-size:13px;margin-bottom:28px">You'll be redirected to PayPal to complete payment securely.</p>
+    <button class="btn btn-primary btn-full mb-2" onclick="confirmPayPal()">
+      Continue to PayPal →
+    </button>
+    <button class="btn btn-secondary btn-full" onclick="closePayPal()">Cancel</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     WITHDRAW SUCCESS MODAL
+============================================================ -->
+<div id="withdraw-modal" style="display:none" class="modal-overlay">
+  <div class="modal-box">
+    <div style="font-size:48px;margin-bottom:16px">✅</div>
+    <h2 style="font-size:26px;font-weight:800;margin-bottom:8px">Request Submitted!</h2>
+    <p style="color:var(--text2);margin-bottom:24px">Your withdrawal request is being processed. Funds will arrive within 1–3 business days.</p>
+    <button class="btn btn-primary btn-full" onclick="document.getElementById('withdraw-modal').style.display='none';showPage('page-dashboard')">Back to Dashboard</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+// ===== STATE =====
+let state = {
+  user: null,
+  balance: 10.00,
+  quizIndex: 0,
+  quizAnswers: [],
+  selectedPlan: null,
+};
+
+// Try to restore user from localStorage
+try {
+  const saved = localStorage.getItem('datatask_user');
+  if (saved) state.user = JSON.parse(saved);
+  const savedBal = localStorage.getItem('datatask_balance');
+  if (savedBal) state.balance = parseFloat(savedBal);
+} catch(e){}
+
+// ===== PAGE ROUTER =====
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const page = document.getElementById(id);
+  if (page) { page.classList.add('active'); window.scrollTo(0,0); }
+  if (id === 'page-dashboard') initDashboard();
+  if (id === 'page-tasks') initTasks();
+  if (id === 'page-withdraw') initWithdraw();
+  if (id === 'page-upgrade') {}
+}
+
+// ===== UTILS =====
+function togglePwd(id, btn) {
+  const inp = document.getElementById(id);
+  if (inp.type === 'password') { inp.type='text'; btn.textContent='🙈'; }
+  else { inp.type='password'; btn.textContent='👁'; }
+}
+
+function saveUser(user) {
+  state.user = user;
+  try { localStorage.setItem('datatask_user', JSON.stringify(user)); } catch(e){}
+}
+function saveBalance(bal) {
+  state.balance = bal;
+  try { localStorage.setItem('datatask_balance', bal.toString()); } catch(e){}
+}
+
+// ===== PASSWORD STRENGTH =====
+document.addEventListener('DOMContentLoaded', ()=>{
+  const pwdInput = document.getElementById('reg-password');
+  if(pwdInput) pwdInput.addEventListener('input', checkPwdStrength);
+});
+function checkPwdStrength() {
+  const v = document.getElementById('reg-password').value;
+  const fill = document.getElementById('pwd-fill');
+  const txt = document.getElementById('pwd-strength-text');
+  let score = 0;
+  if(v.length >= 8) score++;
+  if(/[A-Z]/.test(v)) score++;
+  if(/[0-9]/.test(v)) score++;
+  if(/[^A-Za-z0-9]/.test(v)) score++;
+  const labels = ['Too short','Weak','Fair','Good','Strong'];
+  const colors = ['#FF4444','#FF4444','#FFB800','#00D4AA','#6C3DE8'];
+  const widths = ['10%','30%','55%','80%','100%'];
+  if(fill) { fill.style.width = widths[score]; fill.style.background = colors[score]; }
+  if(txt) { txt.textContent = labels[score]; txt.style.color = colors[score]; }
+}
+
+// ===== HOME =====
+function handleCreateAccount() {
+  const agreed = document.getElementById('terms-agree').checked;
+  if(!agreed) { alert('Please agree to the Terms & Conditions to continue.'); return; }
+  showPage('page-register');
+}
+
+// ===== REGISTER =====
+function registerUser() {
+  const name = document.getElementById('reg-name').value.trim();
+  const phone = document.getElementById('reg-phone').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const country = document.getElementById('reg-country').value;
+  const password = document.getElementById('reg-password').value;
+  const confirm = document.getElementById('reg-confirm').value;
+  const errEl = document.getElementById('reg-error');
+
+  errEl.style.display = 'none';
+  if(!name){showError(errEl,'Please enter your full name.');return;}
+  if(!phone){showError(errEl,'Please enter your phone number.');return;}
+  if(!email||!email.includes('@')){showError(errEl,'Please enter a valid email.');return;}
+  if(!country){showError(errEl,'Please select your country.');return;}
+  if(password.length < 8){showError(errEl,'Password must be at least 8 characters.');return;}
+  if(password !== confirm){showError(errEl,'Passwords do not match.');return;}
+
+  // Simulate registration (in real app: POST to PHP backend)
+  const user = { name, phone, email, country, passwordHash: btoa(password) };
+  saveUser(user);
+  saveBalance(0);
+  showPage('page-assessment-intro');
+}
+function showError(el, msg) { el.textContent = msg; el.style.display = 'block'; }
+
+// ===== LOGIN =====
+function loginUser() {
+  const email = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+  const errEl = document.getElementById('login-error');
+  errEl.style.display = 'none';
+  if(!email || !password) { showError(errEl,'Please enter your email and password.'); return; }
+  // Simulate login
+  if(state.user && state.user.email === email) {
+    showPage('page-dashboard');
+  } else if(email && password) {
+    // Demo: create session anyway
+    const user = { name: email.split('@')[0], email, phone:'', country:'' };
+    saveUser(user);
+    showPage('page-dashboard');
+  } else {
+    showError(errEl,'Invalid email or password.');
+  }
+}
+
+function logoutUser() {
+  state.user = null;
+  try { localStorage.removeItem('datatask_user'); } catch(e){}
+  showPage('page-home');
+}
+
+// ===== ASSESSMENT =====
+const quizData = [
+  {
+    type:'Sentence Arrangement',
+    question:'Arrange these sentences in the correct logical order:',
+    sentences:['C. He then reviewed it carefully.','A. John opened his laptop.','B. He started writing his report.','D. Finally, he submitted it to his manager.'],
+    correct:['A','B','C','D'],
+    options:['A → B → C → D','B → A → D → C','C → A → B → D','D → C → B → A'],
+    correctIndex:0,
+    explanation:'Correct order: Open laptop → Write report → Review → Submit.'
+  },
+  {
+    type:'Sentiment Analysis',
+    question:'What is the sentiment of this sentence?\n\n"The product was absolutely amazing! I loved every feature and would definitely recommend it."',
+    options:['Negative sentiment','Neutral sentiment','Positive sentiment','Mixed sentiment'],
+    correctIndex:2,
+    explanation:'Words like "amazing", "loved", and "definitely recommend" are strongly positive indicators.'
+  },
+  {
+    type:'Data Categorization',
+    question:'Which category does this item belong to?\n\nItem: "Python, JavaScript, Rust, TypeScript"',
+    options:['Programming Languages','Database Systems','Operating Systems','Network Protocols'],
+    correctIndex:0,
+    explanation:'Python, JavaScript, Rust, and TypeScript are all programming languages used for software development.'
+  },
+  {
+    type:'Sentence Arrangement',
+    question:'Arrange the steps to make tea in correct order:',
+    sentences:['C. Pour hot water into the cup.','A. Boil water in a kettle.','D. Remove the teabag and enjoy.','B. Place a teabag in the cup.'],
+    correct:['A','B','C','D'],
+    options:['A → B → C → D','C → A → B → D','B → C → A → D','A → C → B → D'],
+    correctIndex:0,
+    explanation:'Logical sequence: Boil water → Place teabag → Pour water → Remove bag and enjoy.'
+  },
+  {
+    type:'Pattern Recognition',
+    question:'What is the next number in this sequence?\n\n2, 4, 8, 16, 32, ___',
+    options:['48','56','64','72'],
+    correctIndex:2,
+    explanation:'Each number is multiplied by 2 (powers of 2). 32 × 2 = 64.'
+  }
+];
+
+function startAssessment() {
+  state.quizIndex = 0;
+  state.quizAnswers = [];
+  showPage('page-quiz');
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const q = quizData[state.quizIndex];
+  const total = quizData.length;
+  const progress = Math.round((state.quizIndex / total) * 100);
+  document.getElementById('quiz-nav-label').textContent = `Question ${state.quizIndex+1} of ${total}`;
+  document.getElementById('quiz-progress-text').textContent = progress + '%';
+  document.getElementById('quiz-progress-fill').style.width = progress + '%';
+
+  let sentenceHtml = '';
+  if(q.sentences) {
+    sentenceHtml = `<div class="card" style="margin-bottom:20px;background:var(--bg3)">
+      ${q.sentences.map(s=>`<p style="padding:8px 0;border-bottom:1px solid var(--border2);font-size:14px;color:var(--text2)">${s}</p>`).join('')}
+    </div>`;
+  }
+
+  document.getElementById('quiz-content').innerHTML = `
+    <div>
+      <div class="badge badge-primary mb-2">${q.type}</div>
+      <h2 style="font-size:22px;font-weight:700;margin-bottom:20px;line-height:1.5;white-space:pre-wrap">${q.question}</h2>
+      ${sentenceHtml}
+      <div id="options-list">
+        ${q.options.map((opt,i)=>`
+          <div class="quiz-option" onclick="selectOption(${i})" id="opt-${i}">
+            <div class="option-letter">${String.fromCharCode(65+i)}</div>
+            <span>${opt}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div id="feedback-box" style="display:none;padding:16px;border-radius:var(--radius-sm);margin-top:16px;font-size:14px;line-height:1.6"></div>
+      <div id="next-btn-wrap" style="display:none;margin-top:24px">
+        ${state.quizIndex < total-1
+          ? `<button class="btn btn-primary btn-lg btn-full" onclick="nextQuestion()">Next Quiz →</button>`
+          : `<button class="btn btn-accent btn-lg btn-full" onclick="submitAssessment()">Submit Assessment ✓</button>`
+        }
+      </div>
+    </div>
+  `;
+}
+
+let questionAnswered = false;
+function selectOption(i) {
+  if(questionAnswered) return;
+  questionAnswered = true;
+  const q = quizData[state.quizIndex];
+  state.quizAnswers.push(i);
+  const correct = i === q.correctIndex;
+  document.querySelectorAll('.quiz-option').forEach((el,idx)=>{
+    if(idx === q.correctIndex) el.classList.add('correct');
+    else if(idx === i && !correct) el.classList.add('wrong');
+  });
+  const fb = document.getElementById('feedback-box');
+  fb.style.display = 'block';
+  fb.style.background = correct ? 'rgba(0,212,170,0.1)' : 'rgba(255,68,68,0.1)';
+  fb.style.border = `1px solid ${correct ? 'rgba(0,212,170,0.3)' : 'rgba(255,68,68,0.3)'}`;
+  fb.style.color = correct ? 'var(--secondary)' : '#FF8888';
+  fb.innerHTML = `<strong>${correct ? '✅ Correct!' : '❌ Incorrect'}</strong> — ${q.explanation}`;
+  document.getElementById('next-btn-wrap').style.display = 'block';
+}
+
+function nextQuestion() {
+  questionAnswered = false;
+  state.quizIndex++;
+  renderQuiz();
+}
+
+function submitAssessment() {
+  showPage('page-congrats');
+}
+
+// ===== BONUS =====
+function claimBonus() {
+  saveBalance(10.00);
+  if(state.user && !state.user.bonusClaimed) {
+    state.user.bonusClaimed = true;
+    saveUser(state.user);
+  }
+  showPage('page-dashboard');
+}
+
+// ===== DASHBOARD =====
+function initDashboard() {
+  const name = state.user ? state.user.name : 'User';
+  document.getElementById('dash-username').textContent = name;
+  document.getElementById('dash-balance').textContent = '$' + state.balance.toFixed(2);
+  document.getElementById('withdraw-balance') && (document.getElementById('withdraw-balance').textContent = '$' + state.balance.toFixed(2));
+  startLiveFeed('live-feed-dash');
+}
+
+// ===== LIVE FEED =====
+const liveNames=['Maria K.','John M.','Amara B.','Liu W.','Kenji T.','Sara O.','Mike D.','Priya S.','Fatima H.','Carlos R.','Emma T.','David N.'];
+const liveAmounts=[12,18,45,67,23,8,120,34,55,200,9,15,77,33];
+function getLiveItem(){
+  const n=liveNames[Math.floor(Math.random()*liveNames.length)];
+  const a=liveAmounts[Math.floor(Math.random()*liveAmounts.length)];
+  const init=n.split(' ').map(x=>x[0]).join('');
+  return {name:n,amount:a,init};
+}
+function startLiveFeed(containerId){
+  const el=document.getElementById(containerId);
+  if(!el) return;
+  el.innerHTML='';
+  for(let i=0;i<3;i++){
+    const d=getLiveItem();
+    el.insertAdjacentHTML('beforeend',liveItemHtml(d));
+  }
+  setInterval(()=>{
+    const c=document.getElementById(containerId);
+    if(!c) return;
+    const d=getLiveItem();
+    const div=document.createElement('div');
+    div.innerHTML=liveItemHtml(d);
+    c.insertBefore(div.firstChild,c.firstChild);
+    if(c.children.length>6) c.lastChild.remove();
+  },3200);
+}
+function liveItemHtml(d){
+  return `<div class="live-item">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="live-avatar">${d.init}</div>
+      <div>
+        <div style="font-size:13px;font-weight:600">${d.name}</div>
+        <div style="font-size:11px;color:var(--text3)">Just withdrew</div>
+      </div>
+    </div>
+    <div style="color:var(--secondary);font-weight:700;font-size:15px">$${d.amount}.00</div>
+  </div>`;
+}
+
+// ===== TASKS =====
+const allTasks = [
+  {id:1,title:'Label Product Images',desc:'Tag and label e-commerce product photos with correct categories.',amount:2.00,type:'Annotation',tier:'free'},
+  {id:2,title:'Sentence Quality Review',desc:'Rate sentence quality on a 1–5 scale for grammar and clarity.',amount:1.50,type:'Quality',tier:'free'},
+  {id:3,title:'Sentiment Tagging — Reviews',desc:'Label customer reviews as positive, negative, or neutral.',amount:2.50,type:'Sentiment',tier:'beginner'},
+  {id:4,title:'Arrange Paragraph Sentences',desc:'Put 6 shuffled sentences into the correct logical order.',amount:3.00,type:'Arrangement',tier:'beginner'},
+  {id:5,title:'Intent Classification',desc:'Identify the user intent behind short messages and queries.',amount:3.50,type:'Classification',tier:'average'},
+  {id:6,title:'Named Entity Recognition',desc:'Identify people, places, and organizations in short texts.',amount:4.00,type:'Annotation',tier:'average'},
+  {id:7,title:'Toxic Content Detection',desc:'Flag harmful or offensive content in social media posts.',amount:4.50,type:'Classification',tier:'average'},
+  {id:8,title:'Topic Modeling Labels',desc:'Assign topic labels to news paragraphs from a given list.',amount:3.50,type:'Classification',tier:'beginner'},
+  {id:9,title:'Pattern Completion Task',desc:'Identify and complete numerical or visual patterns in sequences.',amount:5.00,type:'Pattern',tier:'advanced'},
+  {id:10,title:'Audio Transcription Review',desc:'Verify and correct AI-generated transcripts for accuracy.',amount:6.00,type:'Transcription',tier:'advanced'},
+  {id:11,title:'Question-Answer Pairing',desc:'Match questions with the most accurate answers from a dataset.',amount:5.50,type:'QA',tier:'advanced'},
+  {id:12,title:'Document Summarization',desc:'Write a 2-sentence summary of a given 200-word document.',amount:4.00,type:'Summary',tier:'average'},
+  {id:13,title:'Image Caption Validation',desc:'Check whether image captions accurately describe the image.',amount:3.00,type:'Validation',tier:'beginner'},
+  {id:14,title:'Fact Check Statements',desc:'Verify if given statements are factually true or false.',amount:4.50,type:'Verification',tier:'average'},
+  {id:15,title:'Language Detection Task',desc:'Identify the language of short text snippets.',amount:2.00,type:'Classification',tier:'free'},
+  {id:16,title:'Coreference Resolution',desc:'Identify what pronouns and nouns refer to in text passages.',amount:5.00,type:'Annotation',tier:'advanced'},
+  {id:17,title:'Product Description Cleanup',desc:'Fix grammar and improve clarity of AI-generated descriptions.',amount:4.00,type:'Editing',tier:'average'},
+  {id:18,title:'Legal Text Classification',desc:'Categorize legal document clauses by type.',amount:7.00,type:'Classification',tier:'expert'},
+  {id:19,title:'Medical Text Annotation',desc:'Tag medical terms in clinical notes with correct categories.',amount:8.00,type:'Annotation',tier:'expert'},
+  {id:20,title:'Cross-lingual Alignment',desc:'Match translated sentence pairs for semantic equivalence.',amount:6.50,type:'Translation',tier:'advanced'},
+  {id:21,title:'Dialogue Act Labeling',desc:'Tag conversational turns with dialogue acts (question, answer, etc.)',amount:5.00,type:'Annotation',tier:'advanced'},
+  {id:22,title:'Code Comment Review',desc:'Verify that code comments accurately describe the functions.',amount:5.50,type:'Review',tier:'advanced'},
+  {id:23,title:'Search Query Relevance',desc:'Rate how relevant search results are to a given query.',amount:3.50,type:'Rating',tier:'beginner'},
+  {id:24,title:'Emotion Detection',desc:'Identify the primary emotion expressed in social media posts.',amount:4.00,type:'Sentiment',tier:'average'},
+  {id:25,title:'Boundary Detection Task',desc:'Mark the start and end of topics in a long text document.',amount:6.00,type:'Annotation',tier:'advanced'},
+  {id:26,title:'Table Data Extraction',desc:'Extract structured data from unstructured text into a table.',amount:5.00,type:'Extraction',tier:'average'},
+  {id:27,title:'Spam Classification',desc:'Classify short messages as spam or legitimate communications.',amount:2.50,type:'Classification',tier:'free'},
+  {id:28,title:'Comparative Sentence Rating',desc:'Judge which of two sentences better answers a question.',amount:3.00,type:'Rating',tier:'beginner'},
+  {id:29,title:'Instruction Following Review',desc:'Score how well an AI response follows given instructions.',amount:5.50,type:'Evaluation',tier:'advanced'},
+  {id:30,title:'Expert Domain QA Review',desc:'Review AI-generated answers in technical domain for accuracy.',amount:9.00,type:'Expert Review',tier:'expert'},
+];
+
+function initTasks(){
+  const grid=document.getElementById('tasks-grid');
+  grid.innerHTML='';
+  allTasks.forEach(t=>{
+    const locked = t.tier!=='free';
+    grid.insertAdjacentHTML('beforeend',`
+      <div class="task-card ${locked?'':''}">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <span class="badge badge-primary">${t.type}</span>
+          <span class="task-amount">$${t.amount.toFixed(2)}</span>
+        </div>
+        <div class="task-title">${t.title}</div>
+        <div class="task-desc">${t.desc}</div>
+        <div class="task-actions">
+          ${locked
+            ? `<button class="btn btn-primary btn-sm" onclick="showPage('page-upgrade')">⚡ Upgrade to Unlock</button>`
+            : `<button class="btn btn-success btn-sm" onclick="completeTask(${t.id},${t.amount})">✓ Complete & Earn</button>`
+          }
+          <button class="btn btn-sm" style="background:var(--bg3);color:var(--text2);border:1px solid var(--border2)" onclick="showPage('page-upgrade')">↑ Upgrade</button>
+        </div>
+      </div>
+    `);
+  });
+}
+
+function completeTask(id,amount){
+  saveBalance(parseFloat((state.balance + amount).toFixed(2)));
+  document.getElementById('dash-balance') && (document.getElementById('dash-balance').textContent = '$' + state.balance.toFixed(2));
+  document.getElementById('withdraw-balance') && (document.getElementById('withdraw-balance').textContent = '$' + state.balance.toFixed(2));
+  const btn = event.target;
+  btn.textContent = '✅ Earned $' + amount.toFixed(2) + '!';
+  btn.disabled = true;
+  btn.style.background = 'var(--success)';
+  btn.style.color = '#000';
+}
+
+// ===== UPGRADE / PAYPAL =====
+function selectPlan(name, price){
+  state.selectedPlan = {name, price};
+  document.getElementById('paypal-plan-label').textContent = `${name} — ${price}`;
+  document.getElementById('paypal-modal').style.display='flex';
+}
+function closePayPal(){
+  document.getElementById('paypal-modal').style.display='none';
+}
+function confirmPayPal(){
+  closePayPal();
+  // In production: redirect to real PayPal checkout URL
+  alert(`Redirecting to PayPal for ${state.selectedPlan.name} (${state.selectedPlan.price}).\n\n[In production, this would open the real PayPal payment page with your API keys.]`);
+  showPage('page-dashboard');
+}
+
+// ===== WITHDRAW =====
+function initWithdraw(){
+  document.getElementById('withdraw-balance').textContent = '$' + state.balance.toFixed(2);
+  startLiveFeed('live-feed-withdraw');
+}
+function submitWithdraw(){
+  const amount = parseFloat(document.getElementById('w-amount').value);
+  const name = document.getElementById('w-name').value.trim();
+  const phone = document.getElementById('w-phone').value.trim();
+  const errEl = document.getElementById('w-error');
+  errEl.style.display='none';
+  if(!amount || amount < 5) { showError(errEl,'Minimum withdrawal is $5.00.'); return; }
+  if(amount > state.balance) { showError(errEl,'Insufficient balance.'); return; }
+  if(!name) { showError(errEl,'Please enter your full name.'); return; }
+  if(!phone) { showError(errEl,'Please enter your phone number.'); return; }
+  saveBalance(parseFloat((state.balance - amount).toFixed(2)));
+  document.getElementById('withdraw-modal').style.display='flex';
+}
+</script>
+</body>
+</html>
